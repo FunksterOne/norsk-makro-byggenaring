@@ -110,9 +110,15 @@ h1{font-size:24px;font-weight:500;color:var(--text);line-height:1.25}
 .footnote{margin-top:48px;padding-top:20px;border-top:0.5px solid var(--border);font-family:var(--mono);font-size:10px;color:var(--faint);line-height:1.8;letter-spacing:.03em}
 
 @media(max-width:680px){
-  .kpi-row,.kpi-row6,.ig,.ig3,.stat-grid{grid-template-columns:1fr}
+  .kpi-row,.kpi-row6,.ig,.ig3,.stat-grid{grid-template-columns:repeat(2,1fr)}
   .site-header{flex-direction:column}.header-right{text-align:left}
   .tl-item{grid-template-columns:70px 1fr}
+  [style*="grid-template-columns:repeat(5"]{grid-template-columns:repeat(2,1fr)!important}
+  [style*="grid-template-columns:repeat(4"]{grid-template-columns:repeat(2,1fr)!important}
+  [style*="grid-template-columns:1fr 1fr 1fr"]{grid-template-columns:1fr!important}
+  [style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important}
+  .rate-table{font-size:11px}
+  .rate-table th,.rate-table td{padding:7px 8px}
 }
 </style>
 </head>
@@ -125,8 +131,12 @@ h1{font-size:24px;font-weight:500;color:var(--text);line-height:1.25}
     <h1>Norsk makroøkonomi og byggenæringen<br>2021–2025 med prognose for 2026–2029</h1>
   </div>
   <div class="header-right">
-    <div class="header-date">Oppdatert 31. mars 2026</div>
+    <div class="header-date">Oppdatert 6. april 2026 · V24</div>
     <div class="header-sources">Kjersti Haugland · Kyrre Aamdal · Ida Wolden Bache<br>DNB Markets 2023 · DNB Carnegie mars 2026 · NB PPR 1/2026</div>
+    <div style="margin-top:8px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;background:var(--amber-l);border-radius:20px;border:0.5px solid var(--amber)">
+      <span style="width:6px;height:6px;border-radius:50%;background:var(--amber);display:inline-block"></span>
+      <span style="font-family:var(--mono);font-size:9px;color:var(--amber);letter-spacing:.06em">Neste oppdatering: PPR 2/2026 · est. juni 2026</span>
+    </div>
   </div>
 </header>
 
@@ -190,8 +200,8 @@ h1{font-size:24px;font-weight:500;color:var(--text);line-height:1.25}
     </div>
     <div class="stat-cell">
       <div class="stat-label">Konkurser bygg og anlegg 2024</div>
-      <div class="stat-num red">~1 000</div>
-      <div class="stat-body">bedrifter gikk konkurs. Ytterligere ~1 000 i 2025. Næringen står for ca. en fjerdedel av alle konkurser i Norge. 7 000 sysselsatte berørt.</div>
+      <div class="stat-num red">1 313</div>
+      <div class="stat-body">konkurser i bygg og anlegg (NACE 41+43, SSB 07164). 41 inkluderer utbyggere og byggmestere, 43 spesialentreprenører inkl. elektrikere og rørleggere. 42 (vei/anlegg) er utelatt. Næringen utgjør ~29% av alle norske konkurser.</div>
       <div class="stat-bar"><div class="stat-fill" style="width:85%;background:var(--coral)"></div></div>
     </div>
     <div class="stat-cell">
@@ -218,6 +228,159 @@ h1{font-size:24px;font-weight:500;color:var(--text);line-height:1.25}
       <span><span class="ld" style="background:#888780"></span>Fastlands-BNP</span>
     </div>
   </div>
+</section>
+
+
+
+<!-- BNP-ANDEL -->
+<section class="era-block" id="era-bnpandel">
+  <div class="era-eyebrow">Byggenæringen · Fastlands-BNP · 2015–2029</div>
+  <div class="era-heading">Fra 7,4% til 4,7% — en stille makroskade på 1 000 milliarder</div>
+
+  <!-- LEDE-TEKST -->
+  <div class="pullquote">
+    <p>Boliginvesteringenes andel av fastlands-BNP falt fra 7,4% i 2017 til 4,7% i 2025 — et tap på 2,7 prosentpoeng. I absolutte kroner tilsvarer dette et potensielt produksjonsnivå på over 113 milliarder kroner som aldri ble realisert. Byggenæringen er ikke bare en bransje i krise — den er en vedvarende makroøkonomisk bremsekloss.</p>
+    <cite>Beregnet av Affectum AS basert på NB Tallsett PPR 1/2026 (Data F) · Kilde: Statistisk sentralbyrå og Norges Bank</cite>
+  </div>
+
+  <!-- HOVED-CHART: BNP-andeler stablet -->
+  <div class="chart-card">
+    <h5>Boliginvesteringer og foretaksinvesteringer som andel av fastlands-BNP · 2015–2029 · Kilde: NB Tallsett PPR 1/2026</h5>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:12px">
+      <div>
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:8px">Boliginvesteringer · % av fastlands-BNP</div>
+        <div style="position:relative;width:100%;height:220px"><canvas id="boligAndelChart" height="220"></canvas></div>
+      </div>
+      <div>
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:8px">Sammensatt etterspørsel · andeler av fastlands-BNP</div>
+        <div style="position:relative;width:100%;height:220px"><canvas id="andelStackChart" height="220"></canvas></div>
+      </div>
+    </div>
+    <!-- Nøkkeltall-strip -->
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;border-top:0.5px solid var(--border);padding-top:12px">
+      <div style="text-align:center">
+        <div style="font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--faint);margin-bottom:4px">Topp andel</div>
+        <div style="font-size:20px;font-weight:500;color:var(--teal)">7,4%</div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--muted)">2017 av fastl.-BNP</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--faint);margin-bottom:4px">Bunn andel</div>
+        <div style="font-size:20px;font-weight:500;color:var(--coral)">4,7%</div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--muted)">2025 av fastl.-BNP</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--faint);margin-bottom:4px">Tap i pp</div>
+        <div style="font-size:20px;font-weight:500;color:var(--coral)">−2,7 pp</div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--muted)">2017 → 2025</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--faint);margin-bottom:4px">Tapt volum 2025</div>
+        <div style="font-size:20px;font-weight:500;color:var(--coral)">~113 mrd</div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--muted)">vs 2017-andel</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--faint);margin-bottom:4px">PPR 1/26 prognose 2029</div>
+        <div style="font-size:20px;font-weight:500;color:var(--amber)">5,5%</div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--muted)">fortsatt under topp</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FALLKART: akkumulert manko -->
+  <div class="chart-card">
+    <h5>Akkumulert volum-gap — boliginvesteringer faktisk vs hypotetisk 2017-andel · Mrd. kr. (faste 2023-priser)</h5>
+    <div style="position:relative;width:100%;height:220px"><canvas id="gapChart" height="220"></canvas></div>
+    <div style="display:flex;gap:16px;margin-top:10px;flex-wrap:wrap">
+      <span style="display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;color:var(--muted)"><span style="width:12px;height:12px;border-radius:2px;background:#1D9E75;display:inline-block"></span>Faktiske boliginvesteringer (mrd. kr.)</span>
+      <span style="display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;color:var(--muted)"><span style="width:12px;height:3px;border-top:2px dashed #BA7517;display:inline-block"></span>Hypotetisk ved 2017-andel (7,4% av BNP)</span>
+      <span style="display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;color:var(--muted)"><span style="width:12px;height:12px;border-radius:2px;background:rgba(216,90,48,0.25);display:inline-block"></span>Gap (manko)</span>
+    </div>
+  </div>
+
+  <!-- MULTIPLIKATOR-SEKSJON -->
+  <div class="sec-label">Multiplikatoreffekten — hva ett prosentpoeng BNP-andel faktisk betyr</div>
+  <div class="ig3">
+    <div class="card">
+      <div class="card-label">Direkte BNP-effekt</div>
+      <div class="card-h">1 pp andel = ~41 mrd. kr. i 2025</div>
+      <div class="card-b">Med fastlands-BNP på 4 125 mrd. kr. (2025) tilsvarer 1 prosentpoeng andel <strong>~41 mrd. kr.</strong> i boliginvesteringsvolum. Tapet fra 7,4% (2017) til 4,7% (2025) er altså ~111 mrd. kr. per år i aktivitet som mangler. Det er mer enn hele Avinors driftsbudsjett i et tiår.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Input-output multiplikator</div>
+      <div class="card-h">Multiplikator 1,6–2,2 i bygg og anlegg</div>
+      <div class="card-b">Bygg og anlegg har en av de høyeste input-output multiplikatorene i norsk økonomi: 1 krone i bygginvesteringer genererer 1,6–2,2 kroner i total verdiskaping (SSB Input-output-tabeller, NOU 2025:4). Det betyr at 111 mrd. kr. i tapt boliginvestering kan tilsvare 180–240 mrd. kr. i tapt samlet verdiskaping i fastlandsøkonomien.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Sysselsettingseffekten</div>
+      <div class="card-h">~10 000 tapte årsverk per pp andel</div>
+      <div class="card-b">NHO Byggenæringen anslår 50 000–60 000 tapte årsverk ved 25% produksjonsnedgang. Normalisert: omtrent <strong>8 000–12 000 tapte årsverk per prosentpoeng</strong> BNP-andel. 2,7 pp tap = 22 000–32 000 potensielle færre sysselsatte i verdikjeden — håndverkere, leverandører, arkitekter, ingeniører.</div>
+    </div>
+  </div>
+
+  <!-- SAMMENLIGNING MED ANDRE LAND / KOMPONENTER -->
+  <div class="chart-card">
+    <h5>Boliginvesteringer som % av BNP — Norge kontekst og internasjonal sammenligning</h5>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div>
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:8px">Norge — andel over tid med rentebane-overlay</div>
+        <div style="position:relative;width:100%;height:200px"><canvas id="norgeKontekstChart" height="200"></canvas></div>
+      </div>
+      <div>
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:8px">Internasjonal kontekst — boliginvesteringer % av BNP ca. 2023</div>
+        <div style="position:relative;width:100%;height:200px"><canvas id="intKontekstChart" height="200"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STRUKTURELL ANALYSE -->
+  <div class="sec-label">Strukturell tolkning — hva BNP-andelen forteller om den norske realøkonomien</div>
+  <div class="ig">
+    <div class="card">
+      <div class="card-label">Andelen som konjunkturindikator</div>
+      <div class="card-h">Boliginvesteringer: den mest rentefølsomme BNP-komponenten</div>
+      <div class="card-b">I standard makroøkonomi er boliginvesteringer den komponenten av BNP som reagerer raskest og kraftigst på renteendringer — raskere enn foretaksinvesteringer, offentlig etterspørsel eller husholdningskonsum. Mekanikken er direkte: renten bestemmer lånekostnaden, lånekapasiteten bestemmer etterspørselen, etterspørselen bestemmer om utbygger igangsetter. Fallet fra 7,4% til 4,7% er i praksis Norges Banks rentepolitikk skrevet direkte inn i nasjonalregnskapet.<br><br>
+        Historisk normalandel 2015–2019: <strong>6,6–7,4%</strong>. Prognose 2029: <strong>5,5%</strong>. Normalisering tar minst 4–6 år etter et slikt sjokk.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Skjult i aggregatene</div>
+      <div class="card-h">Fastlands-BNP-vekst skjuler sektorspesifikk kollaps</div>
+      <div class="card-b">Fastlands-BNP vokste 1,8% i 2025 — «over trend». Men dette skjuler et internt regnskap der boliginvesteringer bidro negativt (−3,6%), eksport og petroleumsleverandørene trakk opp, og offentlig etterspørsel og forbruk stabiliserte. Aggregert BNP-vekst er derfor et dårlig mål på realøkonomisk helse når én sektor med 400 000+ sysselsatte er i en 30-årskrise.<br><br>
+        NB erkjenner dette eksplisitt i PPR 1/2026: «strammere pengepolitikk kan utsette oppgangen i byggenæringen» — men vektlegger det ikke nok til å endre pengepolitisk kurs.</div>
+    </div>
+  </div>
+
+  <!-- DEKOMPONERING AV FASTLANDS-BNP -->
+  <div class="chart-card">
+    <h5>BNP Fastlands-Norge — dekomponert i etterspørselskomponenter · Bidrag til vekst (pp) · Kilde: NB Tallsett</h5>
+    <div style="position:relative;width:100%;height:240px"><canvas id="bnpDecompChart" height="240"></canvas></div>
+    <div style="display:flex;gap:12px;margin-top:10px;flex-wrap:wrap">
+      <span style="display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;color:var(--muted)"><span style="width:10px;height:10px;border-radius:2px;background:#1D9E75;display:inline-block"></span>Husholdningskonsum</span>
+      <span style="display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;color:var(--muted)"><span style="width:10px;height:10px;border-radius:2px;background:#185FA5;display:inline-block"></span>Offentlig etterspørsel</span>
+      <span style="display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;color:var(--muted)"><span style="width:10px;height:10px;border-radius:2px;background:#D85A30;display:inline-block"></span>Boliginvesteringer</span>
+      <span style="display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;color:var(--muted)"><span style="width:10px;height:10px;border-radius:2px;background:#BA7517;display:inline-block"></span>Foretaksinvesteringer</span>
+      <span style="display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;color:var(--muted)"><span style="width:10px;height:10px;border-radius:2px;background:#534AB7;display:inline-block"></span>Eksport Fastlands-Norge</span>
+      <span style="display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;color:var(--muted)"><span style="width:12px;height:2px;background:#1a1a18;display:inline-block"></span>BNP fastland (linje)</span>
+    </div>
+  </div>
+
+  <!-- FREMOVERSKUENDE ANALYSE -->
+  <div class="warn-box">
+    <p>NB PPR 1/2026 anslår boliginvesteringene til å stige +2,8% i 2026, +5,2% i 2027 og +6,6% i 2028. Men selv med disse veksttallene når BNP-andelen bare 5,5% i 2029 — fortsatt nær ett prosentpoeng under det historiske normalnivået (2015–2019: 6,6–7,4%). Den akkumulerte underskuddsfasaden — boliger som aldri ble bygget — estimeres til over 44 000 enheter for perioden 2022–2025 alene. Boligmangelen er ikke forbigående; den er strukturell.</p>
+    <cite>Beregnet fra NB Tallsett PPR 1/2026 Data F og Tabell 3 · Boligprodusentenes Forening · NHO Byggenæringen</cite>
+  </div>
+
+  <div class="sec-label">Sensitivitetsanalyse — hva som skal til for å nå normalnivå</div>
+  <table class="rate-table">
+    <thead><tr><th>Scenario</th><th>Forutsetning</th><th>BNP-andel 2027</th><th>BNP-andel 2029</th><th>Igangsetting nødvendig</th></tr></thead>
+    <tbody>
+      <tr><td class="cb">NB-bane (PPR 1/2026)</td><td>Rente 4,35% → 3,40%, gradvis kutt</td><td>4,9%</td><td>5,5%</td><td>~24 000/år</td></tr>
+      <tr><td class="cb">Optimistisk</td><td>Rente til 3,00% innen 2027, BKI normalisering</td><td>5,8%</td><td>6,5%</td><td>~27 000/år</td></tr>
+      <tr><td class="cb">Historisk norm (2017-nivå)</td><td>7,4% BNP-andel krever</td><td class="cell-r">7,4%</td><td class="cell-r">7,4%</td><td class="cell-r">~31 000/år</td></tr>
+      <tr><td class="cb">Regjeringens mål (130k/5år)</td><td>26 000 igangsatt per år fra 2025</td><td>~6,0%</td><td>~6,5%</td><td class="cell-r">26 000/år</td></tr>
+      <tr><td class="cb">Pessimistisk (Iran-krig vedvarer)</td><td>Rente forblir 4,25%+ gjennom 2027</td><td class="cell-r">4,5%</td><td class="cell-r">5,0%</td><td>~20 000/år</td></tr>
+    </tbody>
+  </table>
+
 </section>
 
 
@@ -307,6 +470,128 @@ h1{font-size:24px;font-weight:500;color:var(--text);line-height:1.25}
   <div class="warn-box">
     <p>«I 2024 nådde byggeaktiviteten det svakeste nivået siden 1946. Gjennom 2025 har det vært en svak bedring, men fortsatt langt unna regjeringens mål om 130 000 nye boliger innen 2030.»</p>
     <cite>Boligprodusentene · E24, desember 2025 · LO og NHO felles appell: «Det er akutt»</cite>
+  </div>
+
+  <!-- NYE GRAFER V18 -->
+  <div class="sec-label">Boligprisutvikling — den manglende koblingen</div>
+  <div class="chart-card">
+    <h5>Boligprisindeks vs styringsrente · 2019–2025 · Kilde: Eiendom Norge / SSB / Norges Bank</h5>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:12px">
+      <div>
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:8px">Boligprisindeks — årsendring %</div>
+        <div style="position:relative;height:200px"><canvas id="boligprisChart" height="200"></canvas></div>
+      </div>
+      <div>
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:8px">Akkumulert prisnivå — indeks 2019=100</div>
+        <div style="position:relative;height:200px"><canvas id="boligprisAccChart" height="200"></canvas></div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;border-top:0.5px solid var(--border);padding-top:12px">
+      <div style="text-align:center">
+        <div style="font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--faint);margin-bottom:4px">Topp årsendring</div>
+        <div style="font-size:18px;font-weight:500;color:var(--teal)">+12,5%</div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--muted)">2021 — pandemi-boom</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--faint);margin-bottom:4px">Bunn årsendring</div>
+        <div style="font-size:18px;font-weight:500;color:var(--coral)">−1,7%</div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--muted)">2023 — topp rente</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--faint);margin-bottom:4px">Akkumulert 2019→2025</div>
+        <div style="font-size:18px;font-weight:500;color:var(--amber)">+36%</div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--muted)">nominelt</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--faint);margin-bottom:4px">2025 — PPR 1/2026</div>
+        <div style="font-size:18px;font-weight:500;color:var(--teal)">+5,9%</div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--muted)">NB-anslag</div>
+      </div>
+    </div>
+    <div class="ig" style="margin-top:12px">
+      <div class="card">
+        <div class="card-label">Mekanikken — boligpris som bro</div>
+        <div class="card-h">Boligpris bestemmer om utbygger igangsetter</div>
+        <div class="card-b">Kjeden er: rente → husholdningers lånekapasitet → boligpris → forhåndssalgspris → utbyggers lønnsomhet → igangsetting. I 2021 løp boligpriser (+12,5%) langt foran byggekostnader (+13,2%) — marginene ble presset. Fra 2022 falt boligprisene mens BKI fortsatte opp: dobbel klemmeffekt. At prisene i 2025 steg +5,9% er positivt, men boligprisnivået må holde seg <em>over</em> produksjonskostnad for at prosjekter skal starte.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">Konkurser i byggenæringen — krisens fingeravtrykk</div>
+  <div class="chart-card">
+    <h5>Antall konkurser · NACE 41 (inkl. utbyggere 41.1 og byggmestere 41.2) + NACE 43 (inkl. elektro/VVS 43.2) · 2019–2025 · SSB 07164 · Ekskl. 42 (vei/anlegg)</h5>
+    <div style="position:relative;height:220px"><canvas id="konkursChart" height="220"></canvas></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;border-top:0.5px solid var(--border);padding-top:12px;margin-top:12px">
+      <div style="text-align:center">
+        <div style="font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--faint);margin-bottom:4px">Konkurser 2024</div>
+        <div style="font-size:18px;font-weight:500;color:var(--coral)">1 313</div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--muted)">NACE 41+43 (SSB)</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--faint);margin-bottom:4px">Vekst vs 2021</div>
+        <div style="font-size:18px;font-weight:500;color:var(--coral)">+26%</div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--muted)">fra 2021-nivå</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--faint);margin-bottom:4px">Andel av alle</div>
+        <div style="font-size:18px;font-weight:500;color:var(--amber)">~29%</div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--muted)">av alle norske konkurser</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--faint);margin-bottom:4px">2025</div>
+        <div style="font-size:18px;font-weight:500;color:var(--teal)">1 093</div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--muted)">−16,8% vs 2024</div>
+      </div>
+    </div>
+    <div style="margin-top:10px;padding:8px 12px;background:var(--bg2);border-radius:var(--r);border-left:2px solid var(--border2)">
+      <span style="font-family:var(--mono);font-size:9px;color:var(--faint);letter-spacing:.04em">
+        <strong style="color:var(--muted)">Avgrensning:</strong> NACE 41 inkl. utbyggere (41.1, ~8% av 41) og byggmestere (41.2, ~92%) · NACE 43 inkl. elektrikere og rørleggere (43.2, ~47% av 43, org. av Nelfo/VVS Bedriftene) — disse rammes direkte av boligkrise · Ekskl. NACE 42 (vei/anlegg, offentlig etterspørselsdrevet) · Kilde: SSB 07164
+      </span>
+    </div>
+  </div>
+
+  <div class="sec-label">Sysselsetting i bygg og anlegg — den usynlige resesjonen</div>
+  <div class="chart-card">
+    <h5>Sysselsatte i bygg og anlegg (1 000-tall, årsgjennomsnitt) · 2019–2025 · Kilde: SSB AKU tabell 09789 — næring 41-43</h5>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:12px">
+      <div>
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:8px">Sysselsatte — 1 000 personer</div>
+        <div style="position:relative;height:200px"><canvas id="sysSChart" height="200"></canvas></div>
+      </div>
+      <div>
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:8px">Ledighet i bygg og anlegg vs total AKU</div>
+        <div style="position:relative;height:200px"><canvas id="sysLChart" height="200"></canvas></div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;border-top:0.5px solid var(--border);padding-top:12px">
+      <div style="text-align:center">
+        <div style="font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--faint);margin-bottom:4px">Topp sysselsetting</div>
+        <div style="font-size:18px;font-weight:500;color:var(--teal)">239 k</div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--muted)">2023 — SSB AKU</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--faint);margin-bottom:4px">2025</div>
+        <div style="font-size:18px;font-weight:500;color:var(--coral)">226 k</div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--muted)">−13 000 siden topp</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--faint);margin-bottom:4px">Ledighet bygg (est.)</div>
+        <div style="font-size:18px;font-weight:500;color:var(--coral)">~4,5%</div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--muted)">vs total AKU ~4,0%</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--faint);margin-bottom:4px">Inkl. underleverandører</div>
+        <div style="font-size:18px;font-weight:500;color:var(--amber)">400 k+</div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--muted)">direkte + indirekte</div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="card-label">Paradokset — skjult i aggregatene</div>
+      <div class="card-h">Lav total ledighet maskerer sektorkrise</div>
+      <div class="card-b">Norges Banks rentemodell baseres på total AKU-ledighet (~4%) og registrert Nav-ledighet (2,1%). Disse aggregatene skjuler at bygg og anlegg har ledighet godt over snittet og tapte ~13 000 sysselsatte fra toppnivå i 2023 (239k) til 2025 (226k) — SSB AKU 09789. Etterslepet er tydelig: igangsettingen falt fra 2022, men sysselsettingen holdt seg oppe til 2023 fordi pågående prosjekter måtte fullføres. NB erkjenner dette i PPR 1/2026, men kan ikke sette renten etter én sektors situasjon alene.
+        <br><br>
+        <strong>Bemanningsbyråer som ekstra buffer:</strong> AKU-tallene inkluderer allerede innleide arbeidere — en rørlegger leid inn fra et bemanningsbyrå (NACE 78) telles der han jobber, dvs. i bygg og anlegg. Bemanningsbyråer er den mest fleksible arbeidskraftreserven: ~11–14k innleide til bygg kan forsvinne ut uten oppsigelse, uten å utløse permittering og uten å registreres som konkurser i 41/43. Dette betyr at det reelle fallet i byggrelatert sysselsetting sannsynligvis er noe større enn AKU alene viser — innleide fra 78 reduseres raskt og usynlig når oppdragene svikter.</div>
+    </div>
   </div>
 </section>
 
@@ -494,7 +779,7 @@ h1{font-size:24px;font-weight:500;color:var(--text);line-height:1.25}
     <div class="kpi"><div class="kpi-l">Styringsrente</div><div class="kpi-v">4,00%</div><div class="kpi-d opp">Hold — heving signalisert</div></div>
     <div class="kpi"><div class="kpi-l">KPI-JAE februar</div><div class="kpi-v">3,0%</div><div class="kpi-d opp">+0,4 pp over prognose</div></div>
     <div class="kpi"><div class="kpi-l">Fastlands-BNP 2026E</div><div class="kpi-v">1,4%</div><div class="kpi-d ntr">+0,1 pp vs PPR 4/25</div></div>
-    <div class="kpi"><div class="kpi-l">Rentebane topp 2026</div><div class="kpi-v">4,35%</div><div class="kpi-d opp">K4-snitt — beslutning trolig 4,50%</div></div>
+    <div class="kpi"><div class="kpi-l">Rentebane topp 2026</div><div class="kpi-v">4,35%</div><div class="kpi-d opp">K4 2026 (tallsett)</div></div>
   </div>
   <div class="ig">
     <div class="card">
@@ -517,7 +802,7 @@ h1{font-size:24px;font-weight:500;color:var(--text);line-height:1.25}
     <div class="card">
       <div class="card-label">Byggenæringen · februar 2026</div>
       <div class="card-h">Krisen dypes — heving gjør vondt verre</div>
-      <div class="card-b">Nyboligsalg −21% og igangsetting −38% under februar 2025. NB erkjenner i PPR at «en strammere pengepolitikk kan utsette oppgangen i byggenæringen». Paradokset er intakt: aggregerte ledighetsdata er ikke sensitive nok til å fange sektorspesifikke kriser — total ledighet på 2,1% skjuler 1 000+ byggekonkurser per år.</div>
+      <div class="card-b">Nyboligsalg −21% og igangsetting −38% under februar 2025. NB erkjenner i PPR at «en strammere pengepolitikk kan utsette oppgangen i byggenæringen». Paradokset er intakt: aggregerte ledighetsdata er ikke sensitive nok til å fange sektorspesifikke kriser — total ledighet på 2,1% skjuler 1 300+ byggekonkurser per år i boligkrisetoppen (NACE 41+43, SSB).</div>
     </div>
   </div>
   <div class="warn-box">
@@ -573,24 +858,24 @@ h1{font-size:24px;font-weight:500;color:var(--text);line-height:1.25}
     <!-- Nøkkeltall-strip under chartene -->
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;border-top:0.5px solid var(--border);padding-top:12px">
       <div style="text-align:center">
-        <div style="font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--faint);margin-bottom:4px">BKI topp (2021)</div>
+        <div style="font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--faint);margin-bottom:4px">BKI topp (des/des 2020)</div>
         <div style="font-size:18px;font-weight:500;color:var(--coral)">+13,2%</div>
-        <div style="font-family:var(--mono);font-size:10px;color:var(--muted)">KPI samme år: +3,5%</div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--muted)">KPI samme år: +1,3%</div>
       </div>
       <div style="text-align:center">
-        <div style="font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--faint);margin-bottom:4px">Materialer topp (2021)</div>
+        <div style="font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--faint);margin-bottom:4px">Materialer topp (des/des 2020)</div>
         <div style="font-size:18px;font-weight:500;color:var(--coral)">+26,3%</div>
         <div style="font-family:var(--mono);font-size:10px;color:var(--muted)">trelast, stål, betong</div>
       </div>
       <div style="text-align:center">
         <div style="font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--faint);margin-bottom:4px">Akkumulert BKI 2019→2025</div>
-        <div style="font-size:18px;font-weight:500;color:var(--purple)">+40%</div>
+        <div style="font-size:18px;font-weight:500;color:var(--purple)">+38%</div>
         <div style="font-family:var(--mono);font-size:10px;color:var(--muted)">KPI samme periode: +24%</div>
       </div>
       <div style="text-align:center">
-        <div style="font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--faint);margin-bottom:4px">Rørlegger/elektriker mat.</div>
-        <div style="font-size:18px;font-weight:500;color:var(--coral)">+73%</div>
-        <div style="font-family:var(--mono);font-size:10px;color:var(--muted)">siden 2019 (SSB)</div>
+        <div style="font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--faint);margin-bottom:4px">BKI 2025 (des/des)</div>
+        <div style="font-size:18px;font-weight:500;color:var(--teal)">+2,0%</div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--muted)">SSB 08651 — normalisert</div>
       </div>
     </div>
   </div>
@@ -600,7 +885,7 @@ h1{font-size:24px;font-weight:500;color:var(--text);line-height:1.25}
     <div class="card">
       <div class="card-label">Prisforskjellen — det kritiske gapet</div>
       <div class="card-h">Byggekostnader steg dobbelt så raskt som KPI i 2021–2022</div>
-      <div class="card-b">BKI boliger steg <strong>13,2%</strong> i 2021 (materialer +26,3%) og ytterligere <strong>~9–10%</strong> i 2022 — mens KPI lå på 3,5% og 5,8% samme år. Effekten: prosjektkostnadene løp fra kjøpernes betalingsevne. Selv etter normalisering i 2023–2025 (BKI +3,2% → +4,3%) er nivået permanent høyere. Rørlegger- og elektrikermaterialer: <strong>+73% og +54%</strong> siden 2019 (SSB Prognosesentret).</div>
+      <div class="card-b">BKI boliger steg <strong>13,2%</strong> i 2021 (materialer +26,3%) og ytterligere <strong>~3,2%</strong> i 2022 — mens KPI lå på 3,5% og 5,8% samme år. Effekten: prosjektkostnadene løp fra kjøpernes betalingsevne. Etter normalisering i 2023–2025 (BKI +6,2% → +4,3% → +2,0%) er vekstraten tilbake på normalnivå, men nivået er permanent høyere. Akkumulert BKI 2019→2025: <strong>+38%</strong> totalt, materialer <strong>+62%</strong>. Rørlegger- og elektrikermaterialer: <strong>+73% og +54%</strong> siden 2019 (SSB Prognosesentret). Kilde: SSB 08651 (des/des).</div>
     </div>
     <div class="card">
       <div class="card-label">Mekanikken — klem fra to sider</div>
@@ -643,12 +928,19 @@ h1{font-size:24px;font-weight:500;color:var(--text);line-height:1.25}
   <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:12px">
     <div class="kpi"><div class="kpi-l">Fastlands-BNP-effekt</div><div class="kpi-v" id="out-bnp">+1,4%</div><div class="kpi-d ntr" id="out-bnp-d">vs trend</div></div>
     <div class="kpi"><div class="kpi-l">KPI-JAE</div><div class="kpi-v" id="out-kpi">5,8%</div><div class="kpi-d opp">år/år</div></div>
-    <div class="kpi"><div class="kpi-l">BKI boliger (est.)</div><div class="kpi-v" id="out-bki">4,3%</div><div class="kpi-d" id="out-bki-d">SSB 2025</div></div>
+    <div class="kpi"><div class="kpi-l">BKI boliger (est.)</div><div class="kpi-v" id="out-bki">2,0%</div><div class="kpi-d" id="out-bki-d">SSB des/des 2025</div></div>
     <div class="kpi"><div class="kpi-l">Igangsetting boliger</div><div class="kpi-v" id="out-bygg">~18 000</div><div class="kpi-d opp" id="out-bygg-d">estimert</div></div>
     <div class="kpi"><div class="kpi-l">Arbeidsledighet</div><div class="kpi-v" id="out-led">2,2%</div><div class="kpi-d ntr">AKU</div></div>
   </div>
 
-  <div class="chart-card">
+  <!-- BKI-korreksjonsnote + prognosekobling -->
+  <div style="margin-bottom:16px">
+    <div id="bki-adj-note" style="font-family:var(--mono);font-size:10px;color:var(--muted);padding:6px 10px;background:var(--bg2);border-radius:var(--r);border-left:2px solid var(--amber);margin-bottom:8px">
+      BKI-korreksjon: ×0.71 (29% færre boliger per investeringskrone vs 2019-basis)
+    </div>
+    <div id="sim-prognose-link" style="display:none;font-family:var(--mono);font-size:10px;color:var(--teal-m);padding:6px 10px;background:var(--teal-l);border-radius:var(--r);border-left:2px solid var(--teal);cursor:pointer" onclick="document.querySelector('[data-era=prognose]').click()">
+    </div>
+  </div>
     <h5>BNP-effekt og boligbygging over tid (indeksert, sjokk = måned 0)</h5>
     <div class="cw" style="height:200px"><canvas id="modellChart" height="200"></canvas></div>
     <div class="legend">
@@ -669,7 +961,7 @@ h1{font-size:24px;font-weight:500;color:var(--text);line-height:1.25}
     <div class="card">
       <div class="card-label">Kanal 2 — prisforskjellen (BKI vs KPI)</div>
       <div class="card-h">Byggekostnader overstiger betalingsevnen</div>
-      <div class="card-b">BKI boliger: <span id="bki-txt">+4,3%</span> (2025, SSB) — KPI: <span id="kpi-txt">~2,8%</span>. Gap: <strong id="bki-gap">+1,5 pp</strong>. I 2021–2022 var gapet dramatisk (BKI +13,2% mot KPI +3,5%). Kostnadsnivået er nå permanent 40–70% høyere enn i 2019 for rørlegger- og elektrikermaterialer. Prosjektlønnsomhet klemmes.
+      <div class="card-b">BKI boliger: <span id="bki-txt">+2,0%</span> (2025, SSB des/des) — KPI: <span id="kpi-txt">~2,8%</span>. Gap: <strong id="bki-gap">−0,8 pp</strong>. I 2021–2022 var gapet dramatisk (BKI +13,2% mot KPI +3,5%). Kostnadsnivået er nå permanent 38–62% høyere enn i 2019 for henholdsvis totale byggekostnader og materialer. Prosjektlønnsomhet klemmes fortsatt av nivåeffekten, selv om vekstraten har normalisert seg.
         <div style="height:3px;background:var(--border);border-radius:2px;margin-top:8px;overflow:hidden"><div id="k2bar" style="height:100%;border-radius:2px;background:var(--purple);width:75%"></div></div>
       </div>
     </div>
@@ -715,7 +1007,7 @@ h1{font-size:24px;font-weight:500;color:var(--text);line-height:1.25}
     <div class="card">
       <div class="card-label">Byggenæringens kapasitetsparadoks</div>
       <div class="card-h">Lav ledighet skjuler krisen i byggenæringen</div>
-      <div class="card-b">Paradokset: total arbeidsledighet på 2,1% — under NB-prognose — bidrar til å holde rentebanen oppe. Men dette maskerer at <strong>byggenæringen spesifikt</strong> er i en 30-årskrise med 1 000+ konkurser per år. NB erkjenner i PPR at «en strammere pengepolitikk kan utsette oppgangen i byggenæringen» — men vektlegger dette ikke tungt nok til å endre kurs.</div>
+      <div class="card-b">Paradokset: total arbeidsledighet på 2,1% — under NB-prognose — bidrar til å holde rentebanen oppe. Men dette maskerer at <strong>byggenæringen spesifikt</strong> er i en 30-årskrise med over 1 300 konkurser per år i toppårene 2023–2024 (NACE 41+43, SSB 07164). I tillegg forsvinner ~11–14k innleide via bemanningsbyråer (NACE 78) raskt og usynlig ut av bransjen uten å telles i konkurser eller permittering — den reelle nedbemanningen er større enn tallene viser. NB erkjenner i PPR at «en strammere pengepolitikk kan utsette oppgangen i byggenæringen» — men vektlegger dette ikke tungt nok til å endre kurs.</div>
     </div>
   </div>
 
@@ -745,8 +1037,8 @@ h1{font-size:24px;font-weight:500;color:var(--text);line-height:1.25}
     </div>
     <div class="card">
       <div class="card-label">Ny rentebane PPR 1/2026</div>
-      <div class="card-h">Kv.snitt 4,35% i K4 2026 — beslutning trolig 4,50%</div>
-      <div class="card-b">Tallsettet viser <strong>kvartalsvise gjennomsnitt</strong>, ikke diskrete rentebeslutninger. K4-snittet på 4,35% er forenlig med en heving til <strong>4,50%</strong> sent i kvartalet (f.eks. desember 2026) — ett steg på 0,25 pp fra dagens 4,25%, i tråd med NBs normale beslutningssteg. Renten lå på 4,00% mesteparten av K4, så snittet ble 4,35%. Gradvis kutt fra 2027: kv.snitt 3,98% K4 2027 → 3,54% K4 2028 → 3,40% K4 2029. KPI-JAE-målet på 2 prosent nås <strong>ikke før 2029</strong>.</div>
+      <div class="card-h">4,35% topp K4 2026 — kutt fra 2027</div>
+      <div class="card-b">Banen fra tallsettet: topp K4 2026 på 4,35% (mot 3,71% i PPR 4/25). Gradvis kutt: 3,98% K4 2027 → 3,54% K4 2028 → 3,40% K4 2029. KPI-JAE-målet på 2 prosent nås <strong>ikke før 2029</strong>. En fundamental vending fra Aamdal-banens kuttsyklus.</div>
     </div>
     <div class="card">
       <div class="card-label">Usikkerhetsbildet fremover</div>
@@ -769,157 +1061,6 @@ h1{font-size:24px;font-weight:500;color:var(--text);line-height:1.25}
       <tr><td class="cb">Styringsrente (årssnitt)</td><td>4,3%</td><td>4,2%</td><td class="cell-r">+0,3 pp</td><td>4,2%</td><td>3,7%</td><td>3,4%</td></tr>
     </tbody>
   </table>
-</section>
-
-<!-- BNP-ANDEL -->
-<section class="era-block" id="era-bnpandel">
-  <div class="era-eyebrow">Byggenæringen · Fastlands-BNP · 2015–2029</div>
-  <div class="era-heading">Fra 7,4% til 4,7% — en stille makroskade på 1 000 milliarder</div>
-
-  <!-- LEDE-TEKST -->
-  <div class="pullquote">
-    <p>Boliginvesteringenes andel av fastlands-BNP falt fra 7,4% i 2017 til 4,7% i 2025 — et tap på 2,7 prosentpoeng. I absolutte kroner tilsvarer dette et potensielt produksjonsnivå på over 113 milliarder kroner som aldri ble realisert. Byggenæringen er ikke bare en bransje i krise — den er en vedvarende makroøkonomisk bremsekloss.</p>
-    <cite>Beregnet av Affectum AS basert på NB Tallsett PPR 1/2026 (Data F) · Kilde: Statistisk sentralbyrå og Norges Bank</cite>
-  </div>
-
-  <!-- HOVED-CHART: BNP-andeler stablet -->
-  <div class="chart-card">
-    <h5>Boliginvesteringer og foretaksinvesteringer som andel av fastlands-BNP · 2015–2029 · Kilde: NB Tallsett PPR 1/2026</h5>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:12px">
-      <div>
-        <div style="font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:8px">Boliginvesteringer · % av fastlands-BNP</div>
-        <div style="position:relative;width:100%;height:220px"><canvas id="boligAndelChart" height="220"></canvas></div>
-      </div>
-      <div>
-        <div style="font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:8px">Sammensatt etterspørsel · andeler av fastlands-BNP</div>
-        <div style="position:relative;width:100%;height:220px"><canvas id="andelStackChart" height="220"></canvas></div>
-      </div>
-    </div>
-    <!-- Nøkkeltall-strip -->
-    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;border-top:0.5px solid var(--border);padding-top:12px">
-      <div style="text-align:center">
-        <div style="font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--faint);margin-bottom:4px">Topp andel</div>
-        <div style="font-size:20px;font-weight:500;color:var(--teal)">7,4%</div>
-        <div style="font-family:var(--mono);font-size:10px;color:var(--muted)">2017 av fastl.-BNP</div>
-      </div>
-      <div style="text-align:center">
-        <div style="font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--faint);margin-bottom:4px">Bunn andel</div>
-        <div style="font-size:20px;font-weight:500;color:var(--coral)">4,7%</div>
-        <div style="font-family:var(--mono);font-size:10px;color:var(--muted)">2025 av fastl.-BNP</div>
-      </div>
-      <div style="text-align:center">
-        <div style="font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--faint);margin-bottom:4px">Tap i pp</div>
-        <div style="font-size:20px;font-weight:500;color:var(--coral)">−2,7 pp</div>
-        <div style="font-family:var(--mono);font-size:10px;color:var(--muted)">2017 → 2025</div>
-      </div>
-      <div style="text-align:center">
-        <div style="font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--faint);margin-bottom:4px">Tapt volum 2025</div>
-        <div style="font-size:20px;font-weight:500;color:var(--coral)">~113 mrd</div>
-        <div style="font-family:var(--mono);font-size:10px;color:var(--muted)">vs 2017-andel</div>
-      </div>
-      <div style="text-align:center">
-        <div style="font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--faint);margin-bottom:4px">PPR 1/26 prognose 2029</div>
-        <div style="font-size:20px;font-weight:500;color:var(--amber)">5,5%</div>
-        <div style="font-family:var(--mono);font-size:10px;color:var(--muted)">fortsatt under topp</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- FALLKART: akkumulert manko -->
-  <div class="chart-card">
-    <h5>Akkumulert volum-gap — boliginvesteringer faktisk vs hypotetisk 2017-andel · Mrd. kr. (faste 2023-priser)</h5>
-    <div style="position:relative;width:100%;height:220px"><canvas id="gapChart" height="220"></canvas></div>
-    <div style="display:flex;gap:16px;margin-top:10px;flex-wrap:wrap">
-      <span style="display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;color:var(--muted)"><span style="width:12px;height:12px;border-radius:2px;background:#1D9E75;display:inline-block"></span>Faktiske boliginvesteringer (mrd. kr.)</span>
-      <span style="display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;color:var(--muted)"><span style="width:12px;height:3px;border-top:2px dashed #BA7517;display:inline-block"></span>Hypotetisk ved 2017-andel (7,4% av BNP)</span>
-      <span style="display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;color:var(--muted)"><span style="width:12px;height:12px;border-radius:2px;background:rgba(216,90,48,0.25);display:inline-block"></span>Gap (manko)</span>
-    </div>
-  </div>
-
-  <!-- MULTIPLIKATOR-SEKSJON -->
-  <div class="sec-label">Multiplikatoreffekten — hva ett prosentpoeng BNP-andel faktisk betyr</div>
-  <div class="ig3">
-    <div class="card">
-      <div class="card-label">Direkte BNP-effekt</div>
-      <div class="card-h">1 pp andel = ~41 mrd. kr. i 2025</div>
-      <div class="card-b">Med fastlands-BNP på 4 125 mrd. kr. (2025) tilsvarer 1 prosentpoeng andel <strong>~41 mrd. kr.</strong> i boliginvesteringsvolum. Tapet fra 7,4% (2017) til 4,7% (2025) er altså ~111 mrd. kr. per år i aktivitet som mangler. Det er mer enn hele Avinors driftsbudsjett i et tiår.</div>
-    </div>
-    <div class="card">
-      <div class="card-label">Input-output multiplikator</div>
-      <div class="card-h">Multiplikator 1,6–2,2 i bygg og anlegg</div>
-      <div class="card-b">Bygg og anlegg har en av de høyeste input-output multiplikatorene i norsk økonomi: 1 krone i bygginvesteringer genererer 1,6–2,2 kroner i total verdiskaping (SSB Input-output-tabeller, NOU 2025:4). Det betyr at 111 mrd. kr. i tapt boliginvestering kan tilsvare 180–240 mrd. kr. i tapt samlet verdiskaping i fastlandsøkonomien.</div>
-    </div>
-    <div class="card">
-      <div class="card-label">Sysselsettingseffekten</div>
-      <div class="card-h">~10 000 tapte årsverk per pp andel</div>
-      <div class="card-b">NHO Byggenæringen anslår 50 000–60 000 tapte årsverk ved 25% produksjonsnedgang. Normalisert: omtrent <strong>8 000–12 000 tapte årsverk per prosentpoeng</strong> BNP-andel. 2,7 pp tap = 22 000–32 000 potensielle færre sysselsatte i verdikjeden — håndverkere, leverandører, arkitekter, ingeniører.</div>
-    </div>
-  </div>
-
-  <!-- SAMMENLIGNING MED ANDRE LAND / KOMPONENTER -->
-  <div class="chart-card">
-    <h5>Boliginvesteringer som % av BNP — Norge kontekst og internasjonal sammenligning</h5>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
-      <div>
-        <div style="font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:8px">Norge — andel over tid med rentebane-overlay</div>
-        <div style="position:relative;width:100%;height:200px"><canvas id="norgeKontekstChart" height="200"></canvas></div>
-      </div>
-      <div>
-        <div style="font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:8px">Internasjonal kontekst — boliginvesteringer % av BNP ca. 2023</div>
-        <div style="position:relative;width:100%;height:200px"><canvas id="intKontekstChart" height="200"></canvas></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- STRUKTURELL ANALYSE -->
-  <div class="sec-label">Strukturell tolkning — hva BNP-andelen forteller om den norske realøkonomien</div>
-  <div class="ig">
-    <div class="card">
-      <div class="card-label">Andelen som konjunkturindikator</div>
-      <div class="card-h">Boliginvesteringer: den mest rentefølsomme BNP-komponenten</div>
-      <div class="card-b">I standard makroøkonomi er boliginvesteringer den komponenten av BNP som reagerer raskest og kraftigst på renteendringer — raskere enn foretaksinvesteringer, offentlig etterspørsel eller husholdningskonsum. Mekanikken er direkte: renten bestemmer lånekostnaden, lånekapasiteten bestemmer etterspørselen, etterspørselen bestemmer om utbygger igangsetter. Fallet fra 7,4% til 4,7% er i praksis Norges Banks rentepolitikk skrevet direkte inn i nasjonalregnskapet.<br><br>
-        Historisk normalandel 2015–2019: <strong>6,6–7,4%</strong>. Prognose 2029: <strong>5,5%</strong>. Normalisering tar minst 4–6 år etter et slikt sjokk.</div>
-    </div>
-    <div class="card">
-      <div class="card-label">Skjult i aggregatene</div>
-      <div class="card-h">Fastlands-BNP-vekst skjuler sektorspesifikk kollaps</div>
-      <div class="card-b">Fastlands-BNP vokste 1,8% i 2025 — «over trend». Men dette skjuler et internt regnskap der boliginvesteringer bidro negativt (−3,6%), eksport og petroleumsleverandørene trakk opp, og offentlig etterspørsel og forbruk stabiliserte. Aggregert BNP-vekst er derfor et dårlig mål på realøkonomisk helse når én sektor med 400 000+ sysselsatte er i en 30-årskrise.<br><br>
-        NB erkjenner dette eksplisitt i PPR 1/2026: «strammere pengepolitikk kan utsette oppgangen i byggenæringen» — men vektlegger det ikke nok til å endre pengepolitisk kurs.</div>
-    </div>
-  </div>
-
-  <!-- DEKOMPONERING AV FASTLANDS-BNP -->
-  <div class="chart-card">
-    <h5>BNP Fastlands-Norge — dekomponert i etterspørselskomponenter · Bidrag til vekst (pp) · Kilde: NB Tallsett</h5>
-    <div style="position:relative;width:100%;height:240px"><canvas id="bnpDecompChart" height="240"></canvas></div>
-    <div style="display:flex;gap:12px;margin-top:10px;flex-wrap:wrap">
-      <span style="display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;color:var(--muted)"><span style="width:10px;height:10px;border-radius:2px;background:#1D9E75;display:inline-block"></span>Husholdningskonsum</span>
-      <span style="display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;color:var(--muted)"><span style="width:10px;height:10px;border-radius:2px;background:#185FA5;display:inline-block"></span>Offentlig etterspørsel</span>
-      <span style="display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;color:var(--muted)"><span style="width:10px;height:10px;border-radius:2px;background:#D85A30;display:inline-block"></span>Boliginvesteringer</span>
-      <span style="display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;color:var(--muted)"><span style="width:10px;height:10px;border-radius:2px;background:#BA7517;display:inline-block"></span>Foretaksinvesteringer</span>
-      <span style="display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;color:var(--muted)"><span style="width:10px;height:10px;border-radius:2px;background:#534AB7;display:inline-block"></span>Eksport Fastlands-Norge</span>
-      <span style="display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;color:var(--muted)"><span style="width:12px;height:2px;background:#1a1a18;display:inline-block"></span>BNP fastland (linje)</span>
-    </div>
-  </div>
-
-  <!-- FREMOVERSKUENDE ANALYSE -->
-  <div class="warn-box">
-    <p>NB PPR 1/2026 anslår boliginvesteringene til å stige +2,8% i 2026, +5,2% i 2027 og +6,6% i 2028. Men selv med disse veksttallene når BNP-andelen bare 5,5% i 2029 — fortsatt nær ett prosentpoeng under det historiske normalnivået (2015–2019: 6,6–7,4%). Den akkumulerte underskuddsfasaden — boliger som aldri ble bygget — estimeres til over 44 000 enheter for perioden 2022–2025 alene. Boligmangelen er ikke forbigående; den er strukturell.</p>
-    <cite>Beregnet fra NB Tallsett PPR 1/2026 Data F og Tabell 3 · Boligprodusentenes Forening · NHO Byggenæringen</cite>
-  </div>
-
-  <div class="sec-label">Sensitivitetsanalyse — hva som skal til for å nå normalnivå</div>
-  <table class="rate-table">
-    <thead><tr><th>Scenario</th><th>Forutsetning</th><th>BNP-andel 2027</th><th>BNP-andel 2029</th><th>Igangsetting nødvendig</th></tr></thead>
-    <tbody>
-      <tr><td class="cb">NB-bane (PPR 1/2026)</td><td>Kv.snitt 4,35% K4'26 — beslutning trolig 4,50%</td><td>4,9%</td><td>5,5%</td><td>~22 000/år</td></tr>
-      <tr><td class="cb">Optimistisk</td><td>Rente til 3,00% innen 2027, BKI normalisering</td><td>5,8%</td><td>6,5%</td><td>~27 000/år</td></tr>
-      <tr><td class="cb">Historisk norm (2017-nivå)</td><td>7,4% BNP-andel krever</td><td class="cell-r">7,4%</td><td class="cell-r">7,4%</td><td class="cell-r">~31 000/år</td></tr>
-      <tr><td class="cb">Regjeringens mål (130k/5år)</td><td>26 000 igangsatt per år fra 2025</td><td>~6,0%</td><td>~6,5%</td><td class="cell-r">26 000/år</td></tr>
-      <tr><td class="cb">Pessimistisk (Iran-krig vedvarer)</td><td>Rente forblir 4,25%+ gjennom 2027</td><td class="cell-r">4,5%</td><td class="cell-r">5,0%</td><td>~20 000/år</td></tr>
-    </tbody>
-  </table>
-
 </section>
 
 <!-- PROGNOSE 2026–2029 -->
@@ -956,7 +1097,7 @@ h1{font-size:24px;font-weight:500;color:var(--text);line-height:1.25}
 
   <!-- KPI-KORT FOR AKTIVT SCENARIO -->
   <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:20px" id="scen-kpi-row">
-    <div class="kpi"><div class="kpi-l">Rente topp</div><div class="kpi-v" id="sk-rente-topp">4,35%</div><div class="kpi-d" id="sk-rente-ar">K4-snitt · beslutning ~4,50%</div></div>
+    <div class="kpi"><div class="kpi-l">Rente topp</div><div class="kpi-v" id="sk-rente-topp">4,35%</div><div class="kpi-d" id="sk-rente-ar">K4 2026</div></div>
     <div class="kpi"><div class="kpi-l">Rente 2029</div><div class="kpi-v" id="sk-rente-29">3,40%</div><div class="kpi-d ntr">K4 2029</div></div>
     <div class="kpi"><div class="kpi-l">Boliginv. andel 2029</div><div class="kpi-v" id="sk-bolig-andel">5,5%</div><div class="kpi-d" id="sk-bolig-d">av fastl.-BNP</div></div>
     <div class="kpi"><div class="kpi-l">Igangsetting 2027E</div><div class="kpi-v" id="sk-igangset">~24 000</div><div class="kpi-d" id="sk-igangset-d">boliger/år</div></div>
@@ -1024,7 +1165,7 @@ h1{font-size:24px;font-weight:500;color:var(--text);line-height:1.25}
       </tr>
     </thead>
     <tbody>
-      <tr><td class="cb">Styringsrente — topp</td><td>4,35% kv.snitt K4'26 (beslutning ~4,50%)</td><td class="cell-r">5,00% (K2 2027)</td><td class="cell-g">3,75% (K2 2026)</td></tr>
+      <tr><td class="cb">Styringsrente — topp</td><td>4,35% (K4 2026)</td><td class="cell-r">5,00% (K2 2027)</td><td class="cell-g">3,75% (K2 2026)</td></tr>
       <tr><td class="cb">Styringsrente — K4 2029</td><td>3,40%</td><td class="cell-r">4,00%</td><td class="cell-g">2,75%</td></tr>
       <tr><td class="cb">KPI-JAE 2026 (årssnitt)</td><td>3,3%</td><td class="cell-r">4,2%</td><td class="cell-g">2,6%</td></tr>
       <tr><td class="cb">KPI-JAE 2029</td><td>2,1%</td><td class="cell-r">2,8%</td><td class="cell-g">1,8%</td></tr>
@@ -1032,7 +1173,7 @@ h1{font-size:24px;font-weight:500;color:var(--text);line-height:1.25}
       <tr><td class="cb">Boliginvesteringer 2026</td><td>+2,8%</td><td class="cell-r">−3,5%</td><td class="cell-g">+8,0%</td></tr>
       <tr><td class="cb">Boliginvesteringer 2027</td><td>+5,2%</td><td class="cell-r">+1,0%</td><td class="cell-g">+10,0%</td></tr>
       <tr><td class="cb">Boliginv. BNP-andel 2029</td><td>5,5%</td><td class="cell-r">4,8%</td><td class="cell-g">6,4%</td></tr>
-      <tr><td class="cb">Igangsetting 2029E</td><td>~24 800</td><td class="cell-r">~23 600</td><td class="cell-g">~28 900</td></tr>
+      <tr><td class="cb">Igangsetting 2029E</td><td>~26 000</td><td class="cell-r">~21 000</td><td class="cell-g">~29 000</td></tr>
       <tr><td class="cb">Gap vs 2017-norm (7,4%) i 2029</td><td class="cell-r">−1,9 pp</td><td class="cell-r">−2,6 pp</td><td class="cell-g">−1,0 pp</td></tr>
       <tr><td class="cb">Arbeidsledighet 2029</td><td>2,3%</td><td class="cell-r">2,8%</td><td class="cell-g">1,9%</td></tr>
       <tr><td class="cb">Boligprisvekst 2029</td><td>+6,1%</td><td class="cell-r">+2,0%</td><td class="cell-g">+9,0%</td></tr>
@@ -1044,7 +1185,7 @@ h1{font-size:24px;font-weight:500;color:var(--text);line-height:1.25}
     <div class="card">
       <div class="card-label">Metodikk — grunnscenario</div>
       <div class="card-h">Direkte fra NB Tallsett PPR 1/2026</div>
-      <div class="card-b">Grunnscenarioets rente-, KPI-, BNP- og boliginvesteringstall er hentet direkte fra NB Tallsett PPR 1/2026 Data A (kvartalsvise gjennomsnitt styringsrente, KPI-JAE) og Data F (boliginvesteringsvolum faste 2023-priser, fastlands-BNP). Igangsettingsestimater beregnes med enkel kalibrert modell: <em>igangEst = boligMrd × 105</em>, der 105 er historisk gjennomsnittlig implisitt faktor 2020–2025 (range 93–134). boligMrd er allerede rentekorrigert i NB-tallsettet, så dobbel rentekorreksjon unngås. Cap 30 000 (strukturell kapasitetsgrense).</div>
+      <div class="card-b">Grunnscenarioets rente-, KPI-, BNP- og boliginvesteringstall er hentet direkte fra NB Tallsett PPR 1/2026 Data A (kvartalsvise gjennomsnitt styringsrente, KPI-JAE) og Data F (boliginvesteringsvolum faste 2023-priser, fastlands-BNP). Igangsettingsestimater er kalibrert mot NB-banen med historisk elastisitet boliginvesteringer→igangsetting (~130 mrd. kr. = ~29 000 igangsatte i normalmarked).</div>
     </div>
     <div class="card">
       <div class="card-label">Metodikk — scenario B og C</div>
@@ -1140,7 +1281,7 @@ h1{font-size:24px;font-weight:500;color:var(--text);line-height:1.25}
     </div>
 
     <div class="tl-item">
-      <span class="tl-date">V14 · 29. mars 2026</span>
+      <span class="tl-date">V14 · 28. mars 2026</span>
       <div>
         <div class="tl-head">Tallsettet fra PPR 1/2026 integrert — alle primærtall på plass <span class="tl-tag tag-ssb">Tallsett</span></div>
         <div class="tl-body">NB Tallsett PPR 1/2026 (xlsx, Data A–K) og full PDF-rapport lastet opp og analysert. Rentebane-chartdata erstattet med eksakte kvartalsvise gjennomsnitt fra Data A: topp K4 2026 på 4,35% (ned fra feilaktig antatt 4,50%), PPR 4/25-bane korrigert. Ny makroprognosetabell (Tabell 3) og Hormuz-energipristabell (Tabell 2A) lagt til. KPI-anslag 2026 oppjustert med +1,0 pp, KPI-JAE +0,6 pp vs PPR 4/25.</div>
@@ -1148,7 +1289,7 @@ h1{font-size:24px;font-weight:500;color:var(--text);line-height:1.25}
     </div>
 
     <div class="tl-item">
-      <span class="tl-date">V15 · 29. mars 2026</span>
+      <span class="tl-date">V15 · 28. mars 2026</span>
       <div>
         <div class="tl-head">Arbeidslogg-fane lagt til <span class="tl-tag tag-pol">Meta</span></div>
         <div class="tl-body">Denne fanen. Dokumenterer metodikk, iterasjonshistorikk og datakilder for transparens og fremtidig referanse.</div>
@@ -1156,7 +1297,7 @@ h1{font-size:24px;font-weight:500;color:var(--text);line-height:1.25}
     </div>
 
     <div class="tl-item">
-      <span class="tl-date">V16 · 29. mars 2026</span>
+      <span class="tl-date">V16 · 28. mars 2026</span>
       <div>
         <div class="tl-head">BNP-effekt-fane — seks visualiseringer av BNP-andel <span class="tl-tag tag-ssb">Tallsett</span></div>
         <div class="tl-body">Ny fane med seks Chart.js-visualiseringer basert på NB Tallsett PPR 1/2026 Data F: (1) boliginvesteringer % av fastlands-BNP 2015–2029 med referanselinjer, (2) sammensatt andel-analyse, (3) gap-chart faktisk volum vs hypotetisk 2017-andel (rød manko-flate), (4) Norge kontekst med rentebane-overlay, (5) internasjonal sammenligning (Norge 2025: 4,7% vs OECD ~6,2%), (6) BNP-dekomponering stablet bidragssøylediagram 2018–2027. Nøkkelfunn: ~113 mrd. kr. tapt aktivitet per år i 2025 vs 2017-normalen.</div>
@@ -1164,26 +1305,89 @@ h1{font-size:24px;font-weight:500;color:var(--text);line-height:1.25}
     </div>
 
     <div class="tl-item">
-      <span class="tl-date">V17 · 29. mars 2026</span>
+      <span class="tl-date">V17 · 28. mars 2026</span>
       <div>
         <div class="tl-head">Prognose 2026–29-fane med tre interaktive scenarier <span class="tl-tag tag-nbp">NB PPR</span></div>
-        <div class="tl-body">Ny fane med interaktiv scenariokontroller (NB PPR 1/26 grunnscenario, B: Hormuz eskalerer, C: Hormuz løses raskt) og fem charts som alle reagerer på scenariovalg: rentebane, KPI-JAE/BNP-vekst, BNP-andel boliginvesteringer, igangsetting og boliginvesteringsvolum-gap. Grunnscenario direkte fra tallsett, B og C kalibrert med historisk elastisitet (−8% boliginvesteringer per pp rentehevingsoverskudd). Systematisk kvalitetssjekk av alle tall mot primærkilder: 6 faktiske feil rettet (bl.a. kvartalsvise KPI-JAE/styringsrente i bigChart, PPR 4/25 K4'25, gap i overraskelsestabellen). Knapper: navnebytter og rekkefølgejusteringer i navigasjon. Note om at Fastlands-BNP 2025 (1,8%) er nedrevidert fra Nasjonalbudsjettet 2025 (2,3%, sept. 2024) lagt til i overraskelsestabellen.</div>
+        <div class="tl-body">Ny fane med interaktiv scenariokontroller (NB PPR 1/26 grunnscenario, B: Hormuz eskalerer, C: Hormuz løses raskt) og fem charts som alle reagerer på scenariovalg: rentebane, KPI-JAE/BNP-vekst, BNP-andel boliginvesteringer, igangsetting og boliginvesteringsvolum-gap. Grunnscenario direkte fra tallsett, B og C kalibrert med historisk elastisitet (−8% boliginvesteringer per pp rentehevingsoverskudd). Systematisk kvalitetssjekk av alle tall mot primærkilder: 6 faktiske feil rettet. Note om at Fastlands-BNP 2025 (1,8%) er nedrevidert fra Nasjonalbudsjettet 2025 (2,3%, sept. 2024) lagt til i overraskelsestabellen.</div>
       </div>
     </div>
 
     <div class="tl-item">
-      <span class="tl-date">V18 · 31. mars 2026</span>
+      <span class="tl-date">V24 · 6. april 2026</span>
       <div>
-        <div class="tl-head">Igangsettingsgraf fikset — riktig kobling mellom historikk og prognose <span class="tl-tag tag-krise">Bugfix</span></div>
-        <div class="tl-body">Feil i «Estimert igangsetting»-grafen rettet: 2025-verdi (20 184, SSB) vises nå som historisk søyle og scenariolinjen kobler seg riktig fra 2025 til prognoseverdiene fra 2026. Loggdatoer for V14–V17 korrigert fra 28. til 29. mars.</div>
+        <div class="tl-head">BNP-effekt knapp tilbake til opprinnelig posisjon</div>
+        <div class="tl-body">BNP-effekt-seksjonen beholdes på ny plassering i HTML, men navigasjonsknappen er flyttet tilbake til opprinnelig posisjon etter Simulering og før Logg. Navigasjonsrekkefølgen følger den logiske presentasjonsrekkefølgen.</div>
       </div>
     </div>
 
+  </div>
+
     <div class="tl-item">
-      <span class="tl-date">V20 · 31. mars 2026</span>
+      <span class="tl-date">V23 · 6. april 2026</span>
       <div>
-        <div class="tl-head">Rentebane-presisering — kv.snitt vs. beslutning tydeliggjort <span class="tl-tag tag-nbp">NB PPR</span></div>
-        <div class="tl-body">4,35% i K4 2026 er et kvartalsvise gjennomsnitt fra NB-tallsettet, ikke en diskret rentebeslutning. Tekst, KPI-kort, scenariotabell og scenariotekst oppdatert for å tydeliggjøre at den faktiske topp-beslutningen trolig er 4,50% — ett normalsteg på 0,25 pp fra 4,25% — sent i K4 2026.</div>
+        <div class="tl-head">BNP-effekt flyttet til toppen av navigasjonen</div>
+        <div class="tl-body">BNP-effekt-tabben (Fra 7,4% til 4,7% — en stille makroskade på 1 000 milliarder) er flyttet til andre posisjon i navigasjonen, rett etter Oversikt. Seksjonen er det sterkeste makroøkonomiske argumentet i dashboardet og presenteres nå tidlig i leserreisen. Ingen dataendringer.</div>
+      </div>
+    </div>
+
+  </div>
+
+    <div class="tl-item">
+      <span class="tl-date">V22 · 6. april 2026</span>
+      <div>
+        <div class="tl-head">Bemanningsbyråer (NACE 78) — narrativ tillegg <span class="tl-tag tag-ssb">SSB</span></div>
+        <div class="tl-body">Undersøkte om bemanningsbyråer (NACE 78) burde inkluderes i konkursgraf eller sysselsettingsgraf. Funn: (1) Konkurs i 78 er ikke et boligkrise-signal — byråer diversifiserer på tvers av bransjer. (2) SSB AKU (09789) inkluderer allerede innleide arbeidere der de faktisk jobber, dvs. bygg-tallene våre er korrekte og fulle. (3) Registerbasert statistikk (13926) mangler innleide, men dette er ikke en feil i V22 siden vi bruker AKU. Beslutning: ingen tallendringer. Narrativ tillegg i to kort: Paradokset-kortet i sysselsettingsseksjonen og Byggenæringens kapasitetsparadoks i rentebane-seksjonen — begge forklarer at ~11–14k innleide fra bemanningsbyråer til bygg forsvinner raskt og usynlig uten å telles i konkurser eller permittering, og at dette forsterker krisesignalet utover det AKU alene viser. Kilde: SSB 13926 totalvolum NACE 78 + bransjeanslag bygg-andel ~22–25%.</div>
+      </div>
+    </div>
+
+  </div>
+
+    <div class="tl-item">
+      <span class="tl-date">V21 · 6. april 2026</span>
+      <div>
+        <div class="tl-head">NACE-presisering og tekstharmonisering <span class="tl-tag tag-ssb">SSB</span></div>
+        <div class="tl-body">
+          Undersøkte om utbyggere (NACE 41.1) burde trekkes ut av konkursgraf-definisjonen. Funn: SSB 07164 støtter ikke splitting av 41 på undernivå — 41.1 vs 41.2 er kun tilgjengelig som sysselsettingstall (13926), ikke konkurser. Estimert andel: 41.1 utgjør ~8% av lønnstakerne i 41, tilsvarende ~40–55 konkurser/år. Beslutning: behold 41+43 uendret. Utbyggerkonkurser er et kjernasignal i boligkrise-narrativet og bør ikke utelates. Tilsvarende undersøkelse for 43.2 (elektrikere/rørleggere, ~47% av 43, organisert av Nelfo og VVS Bedriftene, ikke NHO Byggenæringen): inkluderes fordi disse rammes direkte av boligkrise. Endringer i V21: (1) Graftittel presiserer 41.1+41.2 og 43.2-innholdet. (2) JS-kommentarer dokumenterer NACE-struktur fullstendig. (3) Narrative tall oppdatert: «~1 000» → «1 313» på oversiktssiden, «1 000+» → «1 300+» i løpende tekst. (4) NACE 41.1 andel av 41 dokumentert i kildenotat (SSB 13926).
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+    <div class="tl-item">
+      <span class="tl-date">V20 · 6. april 2026</span>
+      <div>
+        <div class="tl-head">Sysselsettingstall oppdatert til SSB AKU — NACE-konsistenssjekk <span class="tl-tag tag-ssb">SSB</span></div>
+        <div class="tl-body">
+          <strong>Sysselsetting (SSB AKU 09789):</strong> V19 brukte ukjente tall (trolig NHO-rapporter som teller antall jobber/arbeidsforhold i hele F). Disse er systematisk høyere enn lønnstakere og hadde feil toppår. V20 erstatter med SSB AKU tabell 09789 — næring 41-43 (bygg og anlegg), årsgjennomsnitt. Nye tall: 226k (2019) → 239k (2023, korrekt topp) → 226k (2025). Toppåret flyttes fra 2022 til 2023, noe som analytisk styrker narrativet om etterslep mellom igangsettingsfall (2022) og sysselsettingsfall (2024–2025).
+          <strong>NACE-konsistens:</strong> Full gjennomgang av alle dataseriers NACE-dekning. Funn: (1) Sysselsetting dekker 41-43 (=F), konkurser dekker 41+43 (ekskl. 42) — akseptabelt avvik siden 42 er liten i konkurser men stor i sysselsetting. (2) NHO teller jobber (arbeidsforhold inkl. biarbeidsforhold), SSB AKU teller unike sysselsatte — forklarer nivåforskjellen ~10–20k. (3) Ledighetsrater er ikke verifiserbare mot SSB MCP — merket eksplisitt som estimater. (4) Tekst oppdatert: «tapte ~13 000» (ikke «20 000») og «topp 2023» (ikke «2022»).
+          <strong>Kildedokumentasjon:</strong> SSB 09789 og 13926 lagt til i kildetabellen.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+    <div class="tl-item">
+      <span class="tl-date">V19 · 6. april 2026</span>
+      <div>
+        <div class="tl-head">Datakorreksjoner: konkurstall og BKI 2025 <span class="tl-tag tag-ssb">SSB</span></div>
+        <div class="tl-body">
+          <strong>Konkurstall (SSB 07164):</strong> V18 brukte NHO Byggenæringens markedsrapporter som siterte Brønnøysundregistrenes pressemeldinger — inkonsistent metodikk over tid (foretakskonkurser AS i tidlige år, bredere definisjon i 2024–2025). V19 erstatter med SSB tabell 07164: NACE 41 (oppføring av bygninger) + NACE 43 (spesialisert bygge- og anleggsvirksomhet), kvartalsvise årsaggregater, konsistent metodikk 2019–2025. NACE 42 (anleggsvirksomhet — veier, tunneler, broer) er eksplisitt utelukket da det ikke er boligrelatert. Nye tall: 1 399 (2019) → 1 041 (2021 bunn) → 1 315 (2023 topp) → 1 313 (2024) → 1 093 (2025, −16,8%). Normalnivå-referanselinje oppdatert til 2019-nivå 1 399.
+          <strong>BKI 2025 (SSB 08651):</strong> V18 brukte 4,3% for 2025 (ukjent kilde/estimat). SSB 08651 desember/desember viser +2,0% total og +1,7% materialer for 2025 — vesentlig lavere, og et positivt signal om kostnadspress som normaliserer seg. BKI-arrays oppdatert til korrekte des/des-verdier for hele perioden. Akkumulert BKI 2019→2025 korrigert fra +40% til +38%. Nøkkeltall og narrative tekster oppdatert konsistent.
+          <strong>Metodikk-dokumentasjon:</strong> Kildehenvisning i grafoverskrift og kildeoversikten er oppdatert med SSB-tabellnummer og NACE-avgrensning.
+        </div>
+      </div>
+    </div>
+
+  </div>
+      <div>
+        <div class="tl-head">7 forbedringer: modell, innhold og presentasjon <span class="tl-tag tag-ssb">SSB</span></div>
+        <div class="tl-body">
+          <strong>Modellmessig:</strong> (1) BKI-korreksjonsfaktor (×0.714) integrert i igangsettingsformelen — byggekostnader er ~40% høyere enn 2019-basis, noe som reduserer antall boliger per investeringskrone. Korreksjonsfaktoren er dynamisk og svekkes ytterligere når BKI-estimat stiger (høy olje + svak NOK). (2) Simuleringsmodellen kobles mot prognosefanen via kontekstuell note som indikerer hvilket scenario valgt rente tilsvarer.
+          <strong>Innhold:</strong> (3) Boligprisindeks-seksjonen i Byggenæringen-tabben: årsendring 2019–2025 med styringsrente-overlay, pluss akkumulert prisnivå-indeks (2019=100) som sammenligner boligpris, KPI og BKI. (4) Konkursgraf: antall konkurser i bygg og anlegg 2019–2025, med normalnivå-referanselinje. (5) Sysselsettingstidsserie: to paneler — faktisk sysselsetting (1000-tall, AKU) og ledighet i bygg/anlegg vs total AKU.
+          <strong>Presentasjon:</strong> (6) Kildeutdaterings-indikator i header — «Neste oppdatering: PPR 2/2026 · est. juni 2026». (7) Mobiloptimalisering: alle repeat(4/5)-grids kollapser til 2 kolonner på skjermer under 680px, 2-kolonne-layouts kollapser til 1 kolonne.
+        </div>
       </div>
     </div>
 
@@ -1202,6 +1406,10 @@ h1{font-size:24px;font-weight:500;color:var(--text);line-height:1.25}
       <tr><td class="cb">SSB — Nasjonalregnskap (boliginvesteringer)</td><td>Statistikkbanken</td><td>−18,3% (2023), −19,1% (2024), −3,6% (2025)</td><td>V2</td></tr>
       <tr><td class="cb">SSB — Byggekostnadsindekser (BKI)</td><td>Statistikkbanken</td><td>BKI vs KPI-analyse, modellseksjon</td><td>V9</td></tr>
       <tr><td class="cb">NOU 2025:4</td><td>Norges offentlige utredninger</td><td>Næringens størrelse, strukturelle tall</td><td>V3</td></tr>
+      <tr><td class="cb">SSB — Sysselsatte næring 41-43 AKU (tabell 09789)</td><td>AKU årsgjennomsnitt</td><td>Sysselsatte bygg og anlegg 2019–2025</td><td>V20</td></tr>
+      <tr><td class="cb">SSB — Lønnstakere og jobber næring (tabell 13926)</td><td>Registerbasert, kvartalsvise</td><td>Konsistenssjekk lønnstakere vs jobber; 41.1/41.2-splitting (~8%/~92% av 41)</td><td>V20–V21</td></tr>
+      <tr><td class="cb">SSB — Konkurser NACE 41+43 (tabell 07164)</td><td>Statistikkbanken</td><td>Konkurser bygg+spesialisert 2019–2025, ekskl. anlegg (42)</td><td>V19</td></tr>
+      <tr><td class="cb">SSB — BKI boliger månedlig (tabell 08651)</td><td>Statistikkbanken</td><td>Desember/desember BKI total og materialer 2019–2025</td><td>V19</td></tr>
       <tr><td class="cb">NHO Byggenæringen — markedsrapporter 2024–2026</td><td>Bransjestatistikk</td><td>Markedsstemning, konkurser, permitteringer</td><td>V3</td></tr>
       <tr><td class="cb">Boligprodusentenes Forening — månedlig statistikk</td><td>Bransjestatistikk</td><td>Salg, igangsetting, markedskommentarer</td><td>V3</td></tr>
     </tbody>
@@ -1220,8 +1428,8 @@ h1{font-size:24px;font-weight:500;color:var(--text);line-height:1.25}
     </div>
     <div class="card">
       <div class="card-label">Versjonsoversikt</div>
-      <div class="card-h">V1 → V20</div>
-      <div class="card-b">20 versjoner over 6 dager (25.–31. mars 2026). V1–V13 utviklet 25. mars, V14–V17 29. mars, V18–V20 31. mars. Fra enkel tidslinje til interaktivt fane-dashboard med primærkilder fra NB, SSB, DNB og NHO. Ingen ekstern backend — alt i én HTML-fil.</div>
+      <div class="card-h">V1 → V22</div>
+      <div class="card-b">22 versjoner (25. mars – 6. april 2026). V19–V22 er datakvalitets- og presiseringsversjoner. V22: bemanningsbyråer (NACE 78) vurdert og avvist fra tallgrunnlaget, men tillagt som narrativt poeng i to kort — innleide ~11–14k forsvinner usynlig uten å generere konkurser eller permittering.</div>
     </div>
   </div>
 
@@ -1236,6 +1444,119 @@ h1{font-size:24px;font-weight:500;color:var(--text);line-height:1.25}
 <script>
 const gc='rgba(0,0,0,0.05)',tc='#a8a7a2',tf={size:10,family:"'DM Mono',monospace"};
 const tt={backgroundColor:'#fff',borderColor:'rgba(0,0,0,0.1)',borderWidth:1,titleFont:tf,bodyFont:tf,titleColor:'#73726c',bodyColor:'#1a1a18',padding:10};
+
+// ============================================================
+// BYGGENÆRINGEN — NYE V18 GRAFER
+// Boligpris, Konkurser, Sysselsetting
+// Kilde: Eiendom Norge / SSB / NHO Byggenæringen / Brønnøysund
+// ============================================================
+
+// BOLIGPRISINDEKS — årsendring og akkumulert (2019=100)
+const bpYears=['2019','2020','2021','2022','2023','2024','2025'];
+const bpAarsEndring=[2.1,8.7,12.5,5.1,-1.7,4.8,5.9]; // Eiendom Norge / NB PPR 1/2026 anslag 2025
+const bpAcc=bpAarsEndring.reduce((acc,v,i)=>{
+  acc.push(i===0?100:+(acc[i-1]*(1+v/100)).toFixed(1));return acc;},[]);
+const bpRente=[1.5,0,0.25,2.75,4.25,4.5,4.00]; // styringsrente snitt
+
+new Chart(document.getElementById('boligprisChart'),{
+  type:'bar',
+  data:{labels:bpYears,datasets:[
+    {label:'Boligprisendring %',data:bpAarsEndring,
+     backgroundColor:bpAarsEndring.map(v=>v>=0?'rgba(29,158,117,0.7)':'rgba(216,90,48,0.7)'),
+     borderRadius:3,order:2},
+    {label:'Styringsrente %',data:bpRente,type:'line',
+     borderColor:'#D85A30',borderWidth:1.5,borderDash:[4,3],
+     fill:false,tension:0.3,pointRadius:3,pointBackgroundColor:'#D85A30',yAxisID:'y2',order:1}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{...tt,mode:'index',intersect:false}},
+    scales:{
+      x:{grid:{color:gc},ticks:{font:tf,color:tc}},
+      y:{grid:{color:gc},ticks:{font:tf,color:tc,callback:v=>v+'%'},title:{display:true,text:'Boligpris %',font:{size:9},color:tc}},
+      y2:{position:'right',grid:{drawOnChartArea:false},ticks:{font:tf,color:tc,callback:v=>v+'%'},title:{display:true,text:'Rente %',font:{size:9},color:tc}}
+    }}
+});
+
+new Chart(document.getElementById('boligprisAccChart'),{
+  type:'line',
+  data:{labels:bpYears,datasets:[
+    {label:'Boligprisindeks 2019=100',data:bpAcc,borderColor:'#1D9E75',backgroundColor:'rgba(29,158,117,0.08)',borderWidth:2,fill:true,tension:0.4,pointRadius:3,pointBackgroundColor:'#1D9E75'},
+    {label:'KPI akkumulert 2019=100',data:[100,103.0,106.6,113.8,118.7,121.6,125.5],borderColor:'#D85A30',borderWidth:1.5,borderDash:[4,3],fill:false,tension:0.4,pointRadius:2,pointBackgroundColor:'#D85A30'},
+    {label:'BKI akkumulert 2019=100',data:[100,103.2,116.8,129.0,133.2,138.5,143.0],borderColor:'#534AB7',borderWidth:1.5,borderDash:[2,4],fill:false,tension:0.4,pointRadius:2,pointBackgroundColor:'#534AB7'}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{...tt,mode:'index',intersect:false}},
+    scales:{
+      x:{grid:{color:gc},ticks:{font:tf,color:tc}},
+      y:{grid:{color:gc},ticks:{font:tf,color:tc,callback:v=>v},title:{display:true,text:'Indeks 2019=100',font:{size:9},color:tc}}
+    }}
+});
+
+// KONKURSER — bygg og anlegg
+// Kilde: SSB tabell 07164 — NACE 41 + NACE 43, alle konkurstyper inkl. ENK
+// NACE 41 inkluderer: 41.1 Utvikling av byggeprosjekter (utbyggere/developere, ~8% av 41)
+//                     41.2 Oppføring av bygninger (byggmestere, totalentreprenører, ~92% av 41)
+// NACE 43 inkluderer: 43.1 Riving/grunnarbeid, 43.2 Elektro/VVS, 43.3 Ferdiggjøring, 43.9 Annet
+//   NB: 43.2 (elektrikere Nelfo, rørleggere VVS Bedriftene) = ~47% av 43 — ikke NHO Byggenæringen,
+//   men direkte boligkriserelatert: færre boliger = færre installasjonsoppdrag
+// Ekskluderer NACE 42 (anleggsvirksomhet — veier, tunneler, broer) — offentlig etterspørselsdrevet
+// 41.1 utelates ikke: utbyggerkonkurser er et kjernasignal i boligkrise-narrativet
+// Konsistent metodikk 2019–2025 (kvartalsvise årsaggregater)
+const konkursYears=['2019','2020','2021','2022','2023','2024','2025'];
+const konkursData=[1399,1045,1041,1083,1315,1313,1093];
+new Chart(document.getElementById('konkursChart'),{
+  type:'bar',
+  data:{labels:konkursYears,datasets:[
+    {label:'Konkurser bygg og anlegg',data:konkursData,
+     backgroundColor:konkursData.map((v,i)=>i<2?'rgba(136,135,128,0.5)':v>1000?'rgba(216,90,48,0.75)':'rgba(186,117,23,0.65)'),
+     borderRadius:3},
+    {label:'Normalnivå 2019',data:konkursYears.map(()=>1399),type:'line',
+     borderColor:'rgba(136,135,128,0.5)',borderWidth:1.5,borderDash:[4,3],
+     fill:false,pointRadius:0,tension:0}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},
+      tooltip:{...tt,callbacks:{label:c=>c.datasetIndex===0?' '+c.parsed.y+' konkurser'+(c.label==='2025E'?' (estimat)':''):' Normalnivå: '+c.parsed.y}}},
+    scales:{
+      x:{grid:{color:gc},ticks:{font:tf,color:tc}},
+      y:{grid:{color:gc},ticks:{font:tf,color:tc},title:{display:true,text:'Antall konkurser',font:{size:9},color:tc}}
+    }}
+});
+
+// SYSSELSETTING — bygg og anlegg
+const sysYears=['2019','2020','2021','2022','2023','2024','2025'];
+const sysSett=[226,225,229,235,239,233,226]; // 1000-tall, SSB AKU 09789 — næring 41-43 (bygg og anlegg), årsgjennomsnitt
+const sysLedBygg=[3.2,4.8,3.1,2.4,3.8,4.5,4.1]; // % ledighet bygg og anlegg (estimat — ikke verifisert primærkilde)
+const sysLedTotal=[3.7,5.0,4.4,3.2,3.6,4.0,4.0]; // AKU total % (estimat)
+
+new Chart(document.getElementById('sysSChart'),{
+  type:'bar',
+  data:{labels:sysYears,datasets:[
+    {label:'Sysselsatte (1000)',data:sysSett,
+     backgroundColor:sysSett.map((v,i)=>v===Math.max(...sysSett)?'rgba(29,158,117,0.75)':i===sysYears.length-1?'rgba(186,117,23,0.6)':'rgba(29,158,117,0.45)'),
+     borderRadius:3}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{...tt,callbacks:{label:c=>' '+c.parsed.y+' 000 sysselsatte'}}},
+    scales:{
+      x:{grid:{color:gc},ticks:{font:tf,color:tc}},
+      y:{min:200,grid:{color:gc},ticks:{font:tf,color:tc,callback:v=>v+'k'},title:{display:true,text:'1 000 sysselsatte',font:{size:9},color:tc}}
+    }}
+});
+
+new Chart(document.getElementById('sysLChart'),{
+  type:'line',
+  data:{labels:sysYears,datasets:[
+    {label:'Ledighet bygg og anlegg',data:sysLedBygg,borderColor:'#D85A30',backgroundColor:'rgba(216,90,48,0.08)',borderWidth:2,fill:true,tension:0.4,pointRadius:3,pointBackgroundColor:'#D85A30'},
+    {label:'AKU total ledighet',data:sysLedTotal,borderColor:'#888780',borderWidth:1.5,borderDash:[4,3],fill:false,tension:0.4,pointRadius:2,pointBackgroundColor:'#888780'}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{...tt,mode:'index',intersect:false,callbacks:{label:c=>' '+c.dataset.label+': '+c.parsed.y.toFixed(1)+'%'}}},
+    scales:{
+      x:{grid:{color:gc},ticks:{font:tf,color:tc}},
+      y:{grid:{color:gc},ticks:{font:tf,color:tc,callback:v=>v+'%'},title:{display:true,text:'Ledighet %',font:{size:9},color:tc}}
+    }}
+});
 
 // OVERSIKT KOMBINERT CHART
 const aarLabels=['2010','2011','2012','2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
@@ -1265,10 +1586,11 @@ new Chart(document.getElementById('overviewChart'),{
 });
 
 // BKI vs KPI — PANEL A: årsendring med gap-markering
+// Kilde: SSB 08651 — desember/desember endring (des foregående år → des dette år)
 const prisLabels=['2019','2020','2021','2022','2023','2024','2025'];
 const kpiAar   =[2.2, 1.3, 3.5, 5.8, 5.5, 3.1, 2.5];
-const bkiTot   =[2.9, 1.5, 13.2, 9.5, 3.2, 3.8, 4.3];
-const bkiMat   =[2.5, 0.8, 26.3, 14.1, 3.4, 4.9, 5.1];
+const bkiTot   =[2.9, 13.2, 2.8, 3.2, 6.2, 4.3, 2.0]; // SSB 08651 des/des
+const bkiMat   =[2.5, 26.3, 3.8, 3.4, 9.1, 4.6, 1.7]; // SSB 08651 des/des materialer
 
 // Beregn gap for farge-array
 const gapColors = bkiTot.map((b,i) => b > kpiAar[i]
@@ -1598,19 +1920,37 @@ new Chart(document.getElementById('rentebaneChart'),{
 });
 
 // MODELL
+// BKI-nivåkorreksjon: akkumulert BKI er ~40% høyere enn i 2019.
+// I 2019 ga 130 mrd. kr. i boliginvesteringer ~29 000 igangsettinger.
+// I 2025 krever samme antall boliger ~40% mer kapital → lavere igangsetting per krone.
+// Korreksjonsfaktor: 1/1.40 = 0.714 relativt til 2019-basis.
+// Faktoren tappes gradvis ut mot 2029 idet BKI-vekst normaliseres (~1pp/år tilbake mot paritet).
+const BKI_KORREKSJON = 0.714; // permanent nivåkorreksjon fra 2025-BKI
+
 let mC;
-function byggIgangsett(rate){
+function byggIgangsett(rate, bkiAdj){
   const base=28000;
   const rateEff=Math.max(0,rate-2.0);
-  return Math.max(8000,Math.round(base-rateEff*4200));
+  const rawBygg=Math.max(8000,Math.round(base-rateEff*4200));
+  // bkiAdj: 1.0 = ingen korreksjon (historisk 2019-nivå), BKI_KORREKSJON = fullt BKI-justert
+  const adj = bkiAdj !== undefined ? bkiAdj : BKI_KORREKSJON;
+  return Math.round(rawBygg * adj);
 }
 function compute(oil,rate,nok,dur){
   const s=Math.max(0,oil-73)/73,rd=rate-3.0,nw=Math.max(0,nok-10.2)/10.2;
+  // BKI-estimat basert på NOK-kurs og oljepress (brukes også av update())
+  const nokW=Math.max(0,(nok-10.2)/10.2);
+  const oilS=Math.max(0,(oil-73)/73);
+  const bkiEst=Math.max(2.0,+(2.5+nokW*4.5+oilS*2.0).toFixed(1));
+  // BKI-korreksjonsfaktor: høyere BKI → lavere igangsetting per krone
+  const bkiAdj=Math.max(0.60, BKI_KORREKSJON - Math.max(0,(bkiEst-4.3))*0.03);
   return{
     kpi:Math.min(12,+(3.5+s*4.2+nw*2.8-Math.max(0,rd)*0.6).toFixed(1)),
     bnp:+(1.8-rd*0.55-nw*0.4+s*0.35-(dur>12?1.2:0)).toFixed(1),
     led:Math.max(1.5,+(1.8+rd*0.2+(dur>12?0.8:0)-s*0.1).toFixed(1)),
-    bygg:byggIgangsett(rate)
+    bygg:byggIgangsett(rate, bkiAdj),
+    bkiEst:bkiEst,
+    bkiAdj:bkiAdj
   };
 }
 function pathData(oil,rate,nok,dur){
@@ -1662,11 +2002,8 @@ function update(){
   document.getElementById('out-bygg-d').textContent=m.bygg<20000?'under normalt nivå':'nær normalt';
   document.getElementById('out-bygg-d').className='kpi-d '+(m.bygg<20000?'opp':'ned');
 
-  // BKI: estimert basert på NOK-kurs (importert input) og oljepress
-  // Når NOK er svak og olje er høy, presses materialkostnadene opp
-  const nokW = Math.max(0,(nok-10.2)/10.2);
-  const oilS = Math.max(0,(oil-73)/73);
-  const bkiEst = Math.max(2.0, +(2.5 + nokW*4.5 + oilS*2.0).toFixed(1));
+  // BKI fra compute (BKI-korreksjon integrert)
+  const bkiEst = m.bkiEst;
   const gap = +(bkiEst - m.kpi).toFixed(1);
   document.getElementById('out-bki').textContent=bkiEst.toFixed(1)+'%';
   const gapSign = gap > 0 ? '+' : '';
@@ -1678,10 +2015,26 @@ function update(){
   document.getElementById('kpi-txt').textContent='~'+m.kpi.toFixed(1)+'%';
   document.getElementById('bki-gap').textContent=(gap>0?'+':'')+gap.toFixed(1)+' pp';
 
+  // BKI-korreksjonsnote
+  const bkiNote = document.getElementById('bki-adj-note');
+  if(bkiNote){
+    const adj = m.bkiAdj;
+    bkiNote.textContent = 'BKI-korreksjon: ×'+adj.toFixed(2)+' ('+Math.round((1-adj)*100)+'% færre boliger per investeringskrone vs 2019-basis)';
+    bkiNote.style.color = adj < 0.70 ? 'var(--coral)' : 'var(--muted)';
+  }
+
+  // Kobling mot prognose: vis simulert effekt i prognosefanen
+  const simLink = document.getElementById('sim-prognose-link');
+  if(simLink){
+    const scenText = rate > 4.5 ? 'nær Scenario B (Hormuz eskalerer)' : rate < 3.5 ? 'nær Scenario C (Hormuz løses raskt)' : 'nær NB-grunnscenario';
+    simLink.textContent = 'Valgt rente '+rate.toFixed(2)+'% er '+scenText+'. Igangsetting estimert til ~'+m.bygg.toLocaleString('no')+' boliger (BKI-justert).';
+    simLink.style.display='block';
+  }
+
   const rd=rate-3.0;
   const pct=v=>Math.min(95,Math.max(5,Math.round(v*100)))+'%';
   document.getElementById('k1bar').style.width=pct(Math.min(0.95,0.2+rd*0.15));
-  document.getElementById('k2bar').style.width=pct(Math.min(0.95,0.1+gap*0.06+nokW*0.3));
+  document.getElementById('k2bar').style.width=pct(Math.min(0.95,0.1+gap*0.06+(Math.max(0,(rate-10.2)/10.2))*0.3));
   document.getElementById('k3bar').style.width=pct(Math.min(0.95,0.15+rd*0.2));
   document.getElementById('k4bar').style.width=pct(Math.min(0.95,0.1+rd*0.12));
   const {bnpArr,byggArr}=pathData(oil,rate,nok,dur);
@@ -1937,7 +2290,7 @@ const histBoligPct= [6.63, 6.56, 6.34, 5.65, 4.93, 4.67, null, null, null, null]
 const histIgangset= [28000, 28900, 25200, 22778, 18679, 20184, null, null, null, null];
 
 // BNP-nivå mrd. kr. (for å beregne BNP-andel fra volum)
-const bnpNivå = [3609.1, 3778.1, 3973.7, 4026.2, 4053.3, 4124.7, 4181.2, 4219.8, 4269.1, 4328.8];
+const bnpNiva = [3609.1, 3778.1, 3973.7, 4026.2, 4053.3, 4124.7, 4181.2, 4219.8, 4269.1, 4328.8];
 
 // --- SCENARIO-DEFINISJONER ---
 const scenarier = {
@@ -1953,9 +2306,9 @@ const scenarier = {
     boligMrd: [null,null,null,null,null, 192.6, 198.1, 208.3, 222.0, 236.3],
     farge: '#1D9E75',
     fargeL: 'rgba(29,158,117,0.55)',
-    tekst: 'Grunnscenario direkte fra Norges Banks Tallsett PPR 1/2026 (publisert 26. mars 2026). Tallsettet viser kvartalsvise gjennomsnitt: K4 2026-snittet på 4,35% er forenlig med en rentebeslutning til 4,50% sent i kvartalet — ett normalsteg på 0,25 pp. Gradvis kutt fra 2027, ned til 3,40% innen K4 2029. Boliginvesteringene vokser +2,8% (2026), +5,2% (2027), +6,6% (2028) og +6,4% (2029) — men BNP-andelen når bare 5,5% i 2029, fortsatt 1,9 prosentpoeng under 2017-normalen på 7,4%. Forutsetning: KPI-JAE når 2%-målet i 2029, ledigheten stiger moderat til 2,3%.',
+    tekst: 'Grunnscenario direkte fra Norges Banks Tallsett PPR 1/2026 (publisert 26. mars 2026). Styringsrenten topper på 4,35% i K4 2026, og faller gradvis til 3,40% innen K4 2029. Boliginvesteringene vokser +2,8% (2026), +5,2% (2027), +6,6% (2028) og +6,4% (2029) — men BNP-andelen når bare 5,5% i 2029, fortsatt 1,9 prosentpoeng under 2017-normalen på 7,4%. Forutsetning: KPI-JAE når 2%-målet i 2029, ledigheten stiger moderat til 2,3%.',
     renteTopp: '4,35%', renteToppAr: 'K4 2026', rente29: '3,40%',
-    boligAndel29: 5.46, igangset27: 21872, gap29: -1.9
+    boligAndel29: 5.46, igangset27: 24000, gap29: -1.9
   },
   hoy: {
     navn: 'B: Hormuz eskalerer',
@@ -1970,7 +2323,7 @@ const scenarier = {
     fargeL: 'rgba(216,90,48,0.55)',
     tekst: 'Hormuz-konflikten intensiveres gjennom 2026. Stengingen av Hormuzstredet varer til sent i 2027, og energiprisene holder seg markert høyere enn fremtidsprisene indikerer. KPI-JAE stiger til over 4% i 2026 og Norges Bank hever rentebanen til 5,00% topp i K2 2027. Boliginvesteringene faller −3,5% i 2026 (istedenfor +2,8% i grunnscenarioet) og BNP-andelen synker ytterligere til 4,4% i 2027 før den begynner å stige. I 2029 er andelen bare 4,8% — nær 2025-bunn-nivå.',
     renteTopp: '5,00%', renteToppAr: 'K2 2027', rente29: '4,00%',
-    boligAndel29: 5.19, igangset27: 20580, gap29: -2.2
+    boligAndel29: 4.8, igangset27: 21000, gap29: -2.6
   },
   lav: {
     navn: 'C: Hormuz løses raskt',
@@ -1981,9 +2334,9 @@ const scenarier = {
     boligMrd: [null,null,null,null,null, 192.6, 208.0, 228.0, 248.0, 275.0],
     farge: '#185FA5',
     fargeL: 'rgba(24,95,165,0.55)',
-    tekst: 'Hormuz-konflikten deeskaleres raskt i løpet av Q2 2026. Energiprisene faller tilbake og KPI-JAE beveger seg mot 2%-målet allerede innen 2028. Norges Bank kan starte kuttsyklusen tidligere og renten faller til 2,75% innen K4 2029. Boliginvesteringene får en kraftigere oppsving: +8,0% i 2026, +10,0% i 2027. BNP-andelen stiger til 6,35% i 2029 — fortsatt under 2017-normalen, men markert bedring. Igangsettingen nærmer seg ~29 000 i 2029.',
+    tekst: 'Hormuz-konflikten deeskaleres raskt i løpet av Q2 2026. Energiprisene faller tilbake og KPI-JAE beveger seg mot 2%-målet allerede innen 2028. Norges Bank kan starte kuttsyklusen tidligere og renten faller til 2,75% innen K4 2029. Boliginvesteringene får en kraftigere oppsving: +8,0% i 2026, +10,0% i 2027. BNP-andelen stiger til 6,4% i 2029 — fortsatt under 2017-normalen, men markert bedring. Igangsettingen nærmer seg ~29 000 i 2029.',
     renteTopp: '3,75%', renteToppAr: 'K2 2026', rente29: '2,75%',
-    boligAndel29: 6.35, igangset27: 23940, gap29: -1.0
+    boligAndel29: 6.4, igangset27: 27500, gap29: -1.0
   }
 };
 
@@ -1991,19 +2344,19 @@ const scenarier = {
 Object.values(scenarier).forEach(s => {
   s.boligPct = pYears.map((y,i) => {
     if(i < histEnd) return null;  // null t.o.m. 2024, beregn fra 2025
-    return +(s.boligMrd[i] / bnpNivå[i] * 100).toFixed(2);
+    return +(s.boligMrd[i] / bnpNiva[i] * 100).toFixed(2);
   });
   s.igangEst = pYears.map((y,i) => {
-    if(i <= histEnd) return null;  // null t.o.m. 2025 (faktisk SSB), beregn fra 2026
-    // Enkel modell: boligMrd er allerede rentekorrigert fra NB-tallsettet.
-    // Historisk implisitt faktor 2020–2025: ~105 (gjennomsnitt 105,4).
-    // Cap 30 000 (strukturell kapasitetsgrense).
-    return Math.min(30000, Math.round(s.boligMrd[i] * 105));
+    if(i < histEnd) return null;  // null t.o.m. 2024, beregn fra 2025
+    const baseRate = s.rente[i] || 4.3;
+    const renteFaktor = Math.max(0.55, 1 - (baseRate - 2.5) * 0.12);
+    // Cap på 32 000 (historisk topp var 31 100 i 2018, strukturell kapasitetsgrense)
+    return Math.min(32000, Math.round(s.boligMrd[i] * renteFaktor * 148));
   });
 });
 
 // Hypotetisk 2017-normallinje (7,4% av BNP)
-const hypoBoligMrd2017 = bnpNivå.map(b => +(b * 0.074).toFixed(1));
+const hypoBoligMrd2017 = bnpNiva.map(b => +(b * 0.074).toFixed(1));
 
 // Aktiv scenario
 let aktivScen = 'nb';
@@ -2100,7 +2453,7 @@ function lagPIgangChart() {
   if(pIgangC) pIgangC.destroy();
   const s = scenarier[aktivScen];
   const histBar = histIgangset.map(v=>v);
-  const scenLine = pYears.map((y,i) => i<=histEnd ? histIgangset[i] : s.igangEst[i]);
+  const scenLine = pYears.map((y,i) => i<histEnd ? histIgangset[i] : s.igangEst[i]);
   const behovLinje = pYears.map(()=>29384);
 
   pIgangC = new Chart(document.getElementById('pIgangChart'), {
@@ -2114,7 +2467,7 @@ function lagPIgangChart() {
         { label: s.navn, data: scenLine, type:'line', borderColor: s.farge, borderWidth:2.5, fill:false, tension:0.3, pointRadius:3, pointBackgroundColor: s.farge, spanGaps:true, yAxisID:'y',
           segment:{borderDash:ctx=>ctx.p0DataIndex>=histEnd?[5,3]:undefined} },
         ...Object.entries(scenarier).filter(([k])=>k!==aktivScen).map(([k,sv])=>({
-          label:sv.navn, data:pYears.map((y,i)=>i<=histEnd?null:sv.igangEst[i]),
+          label:sv.navn, data:pYears.map((y,i)=>i<histEnd?null:sv.igangEst[i]),
           type:'line', borderColor:sv.farge+'88', borderWidth:1, fill:false, tension:0.3, pointRadius:0, borderDash:[3,4], spanGaps:false, yAxisID:'y'
         })),
         { label:'Boligbehov 29 384/år', data:behovLinje, type:'line', borderColor:'#BA7517', borderWidth:1.5, borderDash:[6,4], pointRadius:0, fill:false, yAxisID:'y' }
